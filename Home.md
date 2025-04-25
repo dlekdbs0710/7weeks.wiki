@@ -37,13 +37,13 @@ int main()
 }
 ```
 
-###결과 
+### 결과 
 ```c
 data: 10 
 data: 10 
 ```
 
-### 앞에 코드 1과 코드 2의 차이점 
+### 🔥앞에 코드 1과 코드 2의 차이점 
 - 코드 1 : 값을 직접 넘김, PrintData(n)
 - 코드 2 : 주소를 넘기고 그 주소에서 값을 가져옴 
 
@@ -93,7 +93,7 @@ data: 10
 data: 200
 ```
 
-### 중요포인트 
+### 🔥중요포인트 
 - 포인터를 함수에 넘기면 실제 변수 값도 바꿀 수 있음 
 - 포인터->'주소'를 다루기 때문에 변수 복사 없이 직접 접근이 가능함
 
@@ -161,17 +161,16 @@ data: 200
 #include <stdio.h>
 void UpdateData(int* p, int data)
 {
-  *p = data;
+  *p = data; // 🔥포인터가 가리키는 값을 data로 바꿈
 }
 int main()
 {
-  int n = 10;
-  int* k = &n;
-
-  printf("data : %d\n", n);
-  UpdateData(&n, 50);
-  UpdateData(&*k, 60);
-  printf("data : %d\n", *k);
+  int n = 10; //n이라는 변수에 10 저장 
+  int* k = &n; //k는 n을 가리키는 포인터
+  printf("data : %d\n", n); //첫 출력-> 10 
+  UpdateData(&n, 50); //🔥n의 값을 50으로 변경 
+  UpdateData(&*k, 60); // 🔥*k는 n을 가리키고, &*K는 다시 k가 가리키는 주소이므로 &n과 같음==>>>> k가 가리키는 값을 60으로 변경 
+  printf("data : %d\n", *k); // k가 가리키는 값 출력-> 60 
 }
 ```
 
@@ -180,6 +179,201 @@ int main()
 data: 10
 data: 60
 ```
+
+### 💡 참고 
+- &*k는 그냥 k와 같은 표현임
+
+## 코드 8 
+포인터를 활용해서 값을 초기화하고 1씩 증가시킨뒤, 그 값을 출력하는 구조
+```c
+#include <stdio.h>
+void ResetData(int* p) //ResetData 함수-> 정수를 가리키는 포인터를 받아서 그 값 자체를 0으로 만듦. 
+{
+  *p = 0; // 포인터가 가리키는 변수 값을 0으로 초기화 
+}
+void PrintData(int data)
+{
+  printf("data : % d\n", data);  // 값을 출력 // %d는 양수에는 공백 , 음수에는 -를 출력하는 형식임
+}
+void IncrementData(int* p)
+{
+  *p = *p + 1; // 포인터가 가리키는 값을 1 증가시킴
+}
+int main()
+{
+  int n; //정수형 변수 선언(초기값 없음)
+  ResetData(&n); // n을 0으로 초기화
+  PrintData(n); // 출력: 0
+  IncrementData(&n); // n을 1증가 -> n = 1
+  PrintData(n); // 출력:1 
+}
+
+```
+
+### 결과 
+%d 때문에 출력값 앞에 공백이 하나 들어감, 만약 공백 없이 출력하고 싶으면-> %d\n으로 바꾸면 됨 
+```c
+data: 0
+data: 1
+```
+
+### 🔥설명
+- ResetData(&n) : 변수 n을 0으로 초기화 
+- IncrementData : 변수 n값을 1 증가 
+- PrintData: 현재 값을 출력 
+
+
+## 코드 9
+```c
+#include <stdio.h>
+void ResetData(int* p)
+{
+  *p = 0; //n 값을 0으로 초기화
+}
+void PrintData(int data)
+{
+  printf("data : % d\n", data); //출력(양수는 앞에 공백) 
+}
+void IncrementData(int* p)
+{
+  *p = *p + 1; //값을 1 증가
+}
+void SetData(int* p, int data) 
+{
+  *p = data; // 특정 값으로 설정 
+}
+int main()
+{
+  int n;  // n선언( 초기화 아직 안됨)
+  ResetData(&n); // n  = 0
+  PrintData(n); 출력: 0 
+  IncrementData(&n); //n = 1
+  PrintData(n); // 출력: 1
+  SetData(&n, 100); //n = 100
+  PrintData(n); // 출력: 100
+  IncrementData(&n); //n = 101
+  PrintData(n); // 출력: 101
+}
+```
+
+### 결과 
+```c
+data: 0 
+data: 1
+data: 100
+data: 101
+```
+
+### 설명 
+- ResetData-> 값을 0으로 초기화 
+- IncrementData-> 값을 1씩 증가 
+- SetData-> 값을 원하는 숫자로 설정 
+- 포인터를 통해 실제 변수의 값을 직접 수정하고 있음 
+- PrintData는 단순히 값을 출력(포인터 사용 X) 
+
+
+## 코드 10
+```c
+#include <stdio.h>
+int main()
+{
+  int n = 10; // n이라는 int형 변수 선언하고 초기화 
+  int* p = &n; //p는 n의 주소를 가리키는 포인터임
+
+  *p = 20; //p가 가리키는 주소 (n의 주소)에 20을 저장하는 코드==> n의 값은 20이 됨
+
+  char c = 10; //c는 char형 변수, 초기값: 10 
+  char* p2 = &c; // p2는 c의 주소를 가리키는 포인터
+
+  *p2 = 5; //p2가 가리키는 주소에 5를 저장==> c의 값: 5
+
+  double d = 9.99; //d는 double형 변수, 초기값: 9.99 
+  double* p3 = &d; //p3은 d의 주소를 가리키는 포인터 
+
+  *p3 = 3.141592; //p3이 가라키는 주소에 3.141592를 저장 ==> d의 값: 3.141592
+}
+```
+
+### 설명
+- 포인터와 변수의 관계 : 포인터는 변수의 주소를 저장하며, 이를 통해 변수의 값을 간접적으로 변경할수 있음 
+
+- 타입에 맞는 포인터 사용 : 각 변수 타입에 맞는 포인터 타입을 사용해야함 
+
+-ex) int변수-> int* 이런 형식으로 
+
+## 코드 11
+```c
+#include <stdio.h>
+int main()
+{
+  //주소의 연산 : 정수 + 정수 가감산
+  int n = 10;  //n이라는 int 형 변수를 선언하고 값 10을 할당함 
+
+  printf("%p %d\n", &n, n); 
+  printf("%p %d\n", &n + 1, n + 1); 
+  printf("%p %d\n"// &n + 2, n + 2); 
+  printf("%p %d\n", &n + 3, n + 3);
+}
+```
+
+
+### 결과
+```c 
+ 00000076B90FF764 10
+00000076B90FF768 11
+00000076B90FF76C 12
+00000076B90FF770 13
+```
+
+### 설명 
+1. printf("%p %d\n", &n, n); 
+- &n은 변수 n의 주소 
+- n은 변수의 값을 출력
+- 첫 번째 출력-> n의 주소, 값 10을 출력 
+  
+2. printf("%p %d\n", &n + 1, n + 1); 
+- &n + 1은 n의 주소에 1을 더한 값
+- 포인터 연산에서 주소에 숫자를 더하는 것은 그 타입의 크기만큼 주소를 이동시키는 것 
+- n+1은 n의 값에 1을 더한 것-> n + 1 = 11
+- 두 번째 출력은 n의 주소에 4바이트를 더한 값과 값 11을 출력 
+
+3. printf("%p %d\n", &n + 2, n + 2);
+- &n + 2는 n의 주소에서 8바이트( 2*4바이트)만큼 이동한 주소
+- n + 2는 n의 값에 2를 더한 것==> n + 2 =12
+- 세 번째 출력은 n의 주소에서 8바이트 이동한 주소와 값 12를 출력 
+
+4. printf("%p %d\n", &n + 3, n + 3);
+- &n + 3 은 n의 주소에서 12바이트(3*4)만큼 이동한 주소
+- n + 3은 n의 값에 3을 더한 값, 즉, n + 3 = 13
+- 네 번째 출력은 n의 주소에서 12바이트 이동한 주소와 값 13을 출력 
+
+
+## 코드 12 
+```c
+#include <stdio.h>
+int main()
+{
+  //주소의 연산 : 정수 + 정수 가감산
+  int n = 10;
+  int* p = &n;
+
+  printf("%p %p\n", &n, p);
+  printf("%p %p\n", &n + 1, p + 1);
+  printf("%p %p\n", &n + 2, p + 2);
+  printf("%p %p\n", &n - 1, p - 1);
+}
+```
+
+### 결과
+```c
+00000024D4F6F8C4 00000024D4F6F8C4
+00000024D4F6F8C8 00000024D4F6F8C8
+00000024D4F6F8CC 00000024D4F6F8CC
+00000024D4F6F8C0 00000024D4F6F8C0
+```
+
+### 설명 
+
 
 
 
