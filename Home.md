@@ -444,5 +444,70 @@ int main()
 - p: n의 주소를 저장한 포인터 
 -*p: p가 가리키는 곳의 값
 
+## 코드 16 
+```c
+#include <stdio.h> 
+int main() 
+{ 
+  // 배열 
+  int a = 10; 
+  int b = 20; 
+  int arr[2] = {10, 20}; 
+ 
+  printf("%d %d\n", a, b); 
+  printf("%d %d\n", arr[0], arr[1]); 
+ 
+} 
+```
+
+### 설명 
+- a,b 는 각각 10, 20으로 초기화된 일반 int 변수 
+- arr는 크기가 2인 int 배열-> arr[0]= 10, arr[1]=20
+- printf-> 각각의 변수, 배열 요소 출력 
+
+
+
+## 코드 17 
+```c
+#include <stdio.h>
+int main()
+{
+  int arr[4] = { 10, 20, 30, 40 };
+
+  printf("%d %d %d %d\n",
+    arr[0], arr[1], arr[2], arr[3]);
+}
+```
+### 설명 
+- arr는 크기가 4인 int 배열 -> 각각 10,20, 30, 40으로 초기화 
+-printf로 배의 네 요소를 차례대로 출력 
+
+## 코드 18 
+```c
+#include <stdio.h> // sizeof 이용-> 배열 요소의 크기와 배열 전체 크기를 출력하는 코드 
+int main()
+{
+  int arr[4] = { 10, 20, 30, 40 };
+
+  printf("size arr[2] : %d\n", sizeof(arr[2])); 
+  printf("size array : %d\n", sizeof(arr));
+  printf("%d ", arr[0]);
+  printf("%d ", arr[1]);
+  printf("%d ", arr[2]);
+  printf("%d ", arr[3]);
+  printf("\n");
+}
+```
+
+### 설명 
+1. sizeof(arr[2])
+- (arr[2])-> 배열의 세 번째 요소 
+- sizeof(arr[2])는 하나의 바이트 크기를 구함
+- int 형은 보통 4바이트임 -> 결과 : 4
+
+2. sizeof -(arr[2])
+- arr 전체 배열의 메모리 크기를 구함 
+- int 하나가 4바이트 곱하기 4개 요소 -> 16바이트가 됨 
+- sizeof(arr)=> 16을 출력 
 
 
